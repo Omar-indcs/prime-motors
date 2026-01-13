@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - AutoShowroom</title>
+    <link rel="stylesheet" href="css/index-styles.css">
+    <style>
+        .contact-page {
+            padding: 4rem 0;
+            min-height: 70vh;
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: #000;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .page-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .contact-card {
+            background: white;
+            border: 1px solid #e8e8e8;
+            border-radius: 4px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .contact-card:hover {
+            border-color: #ff6600;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .contact-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card h3 {
+            font-size: 1.25rem;
+            color: #000;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .contact-card p {
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-card a {
+            color: #ff6600;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .contact-card a:hover {
+            color: #e65c00;
+        }
+
+        .map-section {
+            background: white;
+            border: 1px solid #e8e8e8;
+            border-radius: 4px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .map-section h2 {
+            font-size: 1.75rem;
+            color: #000;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .location-info {
+            text-align: center;
+            padding: 2rem;
+            background: #f7f7f7;
+            border-radius: 4px;
+        }
+
+        .location-info p {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="imgs/Prime Motors.png" alt="Prime Motors" style="height: 60px; width: auto;">
+            </div>
+            <ul class="nav-menu">
+                <li><a href="welcome.html">Home</a></li>
+                <li><a href="welcome.html">Cars</a></li>
+                <li><a href="showroom-about.html">About</a></li>
+                <li><a href="showroom-contact.html">Contact</a></li>
+                <li><a href="auth/login.html" class="btn-apply">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Contact Page -->
+    <section class="contact-page">
+        <div class="contact-container">
+            <div class="page-header">
+                <h1>Contact Us</h1>
+                <p>Get in touch with us for any inquiries about our vehicles</p>
+            </div>
+
+            <div class="contact-grid">
+                <!-- Phone -->
+                <div class="contact-card">
+                    <div class="contact-icon">📞</div>
+                    <h3>Call Us</h3>
+                    <p>Speak with our sales team</p>
+                    <a href="tel:01550744700">01550744700</a>
+                </div>
+
+                <!-- Email -->
+                <div class="contact-card">
+                    <div class="contact-icon">📧</div>
+                    <h3>Email Us</h3>
+                    <p>Send us your questions</p>
+                    <a href="mailto:omarmakady8@gmail.com">omarmakady8@gmail.com</a>
+                </div>
+
+                <!-- WhatsApp -->
+                <div class="contact-card">
+                    <div class="contact-icon">💬</div>
+                    <h3>WhatsApp</h3>
+                    <p>Chat with us directly</p>
+                    <a href="https://wa.me/201550744700" target="_blank">Send Message</a>
+                </div>
+            </div>
+
+            <div class="map-section">
+                <h2>Visit Our Showroom</h2>
+                <div class="location-info">
+                    <p><strong>📍 Address:</strong></p>
+                    <p>Cairo, Egypt</p>
+                    <p style="margin-top: 1rem;"><strong>🕒 Working Hours:</strong></p>
+                    <p>Saturday - Thursday: 9:00 AM - 8:00 PM</p>
+                    <p>Friday: 2:00 PM - 8:00 PM</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 AutoShowroom. All rights reserved.</p>
+            <p>📞 01550744700 | 📧 info@autoshowroom.com | 📍 Cairo, Egypt</p>
+        </div>
+    </footer>
+</body>
+</html>

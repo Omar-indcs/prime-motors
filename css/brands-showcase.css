@@ -1,0 +1,132 @@
+/* Brands Showcase Styles */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f4f0;
+    min-height: 100vh;
+    padding: 4rem 2rem;
+}
+
+.brands-showcase-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.showcase-title {
+    text-align: center;
+    font-size: 3rem;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 4rem;
+}
+
+.brands-showcase-grid {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.brand-showcase-card {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    min-height: 120px;
+    min-width: 180px;
+}
+
+.brand-showcase-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.brand-showcase-card:active {
+    transform: translateY(-2px);
+}
+
+.brand-logo-large {
+    font-size: 3.5rem;
+    line-height: 1;
+}
+
+.add-more-card {
+    background: white;
+    border: 2px dashed #d1d1d1;
+    border-radius: 12px;
+    padding: 2rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-height: 100px;
+}
+
+.add-more-card:hover {
+    border-color: #667eea;
+    background: #f8f9ff;
+}
+
+.add-icon {
+    font-size: 2.5rem;
+    color: #666;
+}
+
+@media (max-width: 1400px) {
+    .brands-showcase-grid {
+        grid-template-columns: repeat(6, 1fr);
+    }
+}
+
+@media (max-width: 1024px) {
+    .brands-showcase-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .showcase-title {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .brands-showcase-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+    }
+
+    .showcase-title {
+        font-size: 2rem;
+    }
+
+    .brand-logo-large {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .brands-showcase-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .showcase-title {
+        font-size: 1.5rem;
+    }
+
+    .brand-showcase-card {
+        padding: 1.5rem 0.5rem;
+        min-height: 80px;
+    }
+}

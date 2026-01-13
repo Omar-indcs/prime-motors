@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Details - AutoShowroom</title>
+    <link rel="stylesheet" href="css/showroom-styles.css">
+    <style>
+        /* Navigation */
+        .navbar {
+            background: white;
+            border-bottom: 1px solid #e8e8e8;
+            padding: 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #ff6600;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #000;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-menu a:hover {
+            color: #ff6600;
+        }
+
+        .btn-apply {
+            background: #ff6600;
+            color: white !important;
+            padding: 0.5rem 1.25rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .btn-apply:hover {
+            background: #e65c00;
+            color: white !important;
+        }
+
+        .details-page {
+            padding: 4rem 0;
+        }
+
+        .breadcrumb {
+            margin-bottom: 2rem;
+            color: #666;
+        }
+
+        .breadcrumb a {
+            color: #ff6600;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .car-container {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .car-main {
+            background: white;
+            border: 1px solid #e8e8e8;
+            border-radius: 4px;
+            padding: 2.5rem;
+        }
+
+        .car-image-big {
+            height: 400px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            color: white;
+            margin-bottom: 2rem;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .car-image-big img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .new-badge {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+            background: #4CAF50;
+            color: white;
+            padding: 0.35rem 0.75rem;
+            border-radius: 3px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .car-title {
+            font-size: 2rem;
+            color: #000;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .car-subtitle {
+            color: #666;
+            font-size: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: #f7f7f7;
+            border: 1px solid #e8e8e8;
+            border-radius: 4px;
+        }
+
+        .spec-item {
+            text-align: center;
+        }
+
+        .spec-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .spec-label {
+            color: #666;
+            font-size: 0.85rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .spec-value {
+            color: #000;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: #000;
+            margin: 2rem 0 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #ff6600;
+            font-weight: 700;
+        }
+
+        .description {
+            color: #666;
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: #f7f7f7;
+            border: 1px solid #e8e8e8;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .feature-item::before {
+            content: '✓';
+            color: #4CAF50;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .sidebar {
+            position: sticky;
+            top: 2rem;
+            height: fit-content;
+        }
+
+        .price-card {
+            background: white;
+            border: 1px solid #e8e8e8;
+            border-radius: 4px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .price {
+            font-size: 2rem;
+            color: #ff6600;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .price-note {
+            color: #666;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .warranty-badge {
+            color: #000;
+            padding: 0.75rem 0;
+            text-align: center;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .action-btn {
+            width: 100%;
+            padding: 0.875rem;
+            border: 1px solid #e8e8e8;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 0.75rem;
+            transition: all 0.2s;
+        }
+
+        .btn-whatsapp {
+            background: #25d366;
+            color: white;
+            border-color: #25d366;
+        }
+
+        .btn-whatsapp:hover {
+            background: #1fb855;
+        }
+
+        .btn-call {
+            background: #ff6600;
+            color: white;
+            border-color: #ff6600;
+        }
+
+        .btn-call:hover {
+            background: #e65c00;
+        }
+
+        .btn-buy {
+            background: #ff6600;
+            color: white;
+            border-color: #ff6600;
+        }
+
+        .btn-buy:hover {
+            background: #e65c00;
+        }
+
+        .btn-back {
+            background: white;
+            color: #000;
+        }
+
+        .btn-back:hover {
+            border-color: #000;
+        }
+
+        .seller-info {
+            background: #f7f7f7;
+            border: 1px solid #e8e8e8;
+            padding: 1.25rem;
+            border-radius: 4px;
+            margin-top: 1.5rem;
+        }
+
+        .seller-info h4 {
+            color: #000;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .seller-info p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* Footer */
+        .footer {
+            background: white;
+            border-top: 1px solid #e8e8e8;
+            margin-top: 6rem;
+            padding: 3rem 0;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .footer-col h3,
+        .footer-col h4 {
+            color: #000;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .footer-col p,
+        .footer-col ul {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-col a {
+            color: #666;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-col a:hover {
+            color: #ff6600;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e8e8e8;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+
+            .car-container {
+                grid-template-columns: 1fr;
+            }
+
+            .specs-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .car-image-big {
+                height: 250px;
+                font-size: 5rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="imgs/Prime Motors.png" alt="Prime Motors" style="height: 60px; width: auto;">
+            </div>
+            <ul class="nav-menu">
+                <li><a href="welcome.html">Home</a></li>
+                <li><a href="welcome.html">Cars</a></li>
+                <li><a href="showroom-about.html">About</a></li>
+                <li><a href="showroom-contact.html">Contact</a></li>
+                <li><a href="auth/login.html" class="btn-apply">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Car Details -->
+    <section class="details-page">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="welcome.html">Home</a> /
+                <a href="showroom-cars.html">Cars</a> /
+                <span id="breadcrumbCar">Car Details</span>
+            </div>
+
+            <div class="car-container">
+                <!-- Main Content -->
+                <div class="car-main">
+                    <div class="car-image-big" id="carImage">
+                        <span id="carIcon">🚗</span>
+                        <div class="new-badge">NEW - 0 KM</div>
+                    </div>
+
+                    <h1 class="car-title" id="carTitle">Loading...</h1>
+                    <p class="car-subtitle" id="carSubtitle">Brand New 2024</p>
+
+                    <div class="specs-grid">
+                        <div class="spec-item">
+                            <div class="spec-icon">📅</div>
+                            <div class="spec-label">Year</div>
+                            <div class="spec-value" id="specYear">2024</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-icon">⚙️</div>
+                            <div class="spec-label">Transmission</div>
+                            <div class="spec-value" id="specTransmission">-</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-icon">⛽</div>
+                            <div class="spec-label">Fuel Type</div>
+                            <div class="spec-value" id="specFuel">-</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-icon">🎨</div>
+                            <div class="spec-label">Color</div>
+                            <div class="spec-value" id="specColor">-</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-icon">🔧</div>
+                            <div class="spec-label">Engine</div>
+                            <div class="spec-value" id="specEngine">-</div>
+                        </div>
+                    </div>
+
+                    <h3 class="section-title">Description</h3>
+                    <div class="description" id="carDescription">
+                        This is a brand new 2024 model with full warranty and all the latest features.
+                        Perfect condition, never used, ready for immediate delivery.
+                    </div>
+
+                    <h3 class="section-title">Features & Equipment</h3>
+                    <div class="features-grid" id="featuresList">
+                        <!-- Features will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <div class="price-card">
+                        <div class="price" id="carPrice">0 EGP</div>
+
+                        <div class="warranty-badge">
+                            ✓ 5 Years / 100,000 KM Warranty
+                        </div>
+
+                        <button class="action-btn btn-buy" onclick="buyNow()">
+                            🛒 Buy Now
+                        </button>
+
+                        <button class="action-btn btn-whatsapp" onclick="contactWhatsApp()">
+                            💬 WhatsApp Now
+                        </button>
+
+                        <button class="action-btn btn-call" onclick="window.location.href='tel:01550744700'">
+                            📞 Call: 01550744700
+                        </button>
+
+                        <button class="action-btn btn-back" onclick="window.location.href='showroom-cars.html'">
+                            ← Back to Cars
+                        </button>
+
+                        <div class="seller-info">
+                            <h4>📍 Contact Information</h4>
+                            <p style="margin-bottom: 0.5rem;">📧 info@autoshowroom.com</p>
+                            <p style="margin-bottom: 0.5rem;">📞 01550744700</p>
+                            <p>📍 Cairo, Egypt</p>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>AutoShowroom</h3>
+                    <p>Your trusted partner for brand new cars.</p>
+                    <p style="margin-top: 1rem;">📞 <strong>01550744700</strong></p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="welcome.html">Home</a></li>
+                        <li><a href="showroom-cars.html">Cars</a></li>
+                        <li><a href="register.html">Create Account</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>📧 info@autoshowroom.com</li>
+                        <li>📞 01550744700</li>
+                        <li>📍 Cairo, Egypt</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#">Facebook</a>
+                        <a href="#">Instagram</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AutoShowroom. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/database.js"></script>
+    <script src="js/showroom-script.js"></script>
+    <script>
+        // Get car ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const carId = urlParams.get('id');
+
+        // Brand icons
+        const brandIcons = {
+            'bmw': '🏎️',
+            'toyota': '🚙',
+            'mercedes': '⭐',
+            'honda': '🚗',
+            'hyundai': '🔷',
+            'nissan': '🔴',
+            'kia': '🎯',
+            'mazda': '💫',
+            'chevrolet': '⚡',
+            'ford': '🦅',
+            'volkswagen': '🔵',
+            'audi': '💎'
+        };
+
+        // Load car details
+        if (carId) {
+            const car = showroomDatabase.getCarById(carId);
+            if (car) {
+                displayCarDetails(car);
+            } else {
+                alert('Car not found!');
+                window.location.href = 'showroom-cars.html';
+            }
+        } else {
+            alert('No car selected!');
+            window.location.href = 'showroom-cars.html';
+        }
+
+        function displayCarDetails(car) {
+            // Update title and breadcrumb
+            document.title = car.name + ' - AutoShowroom';
+            document.getElementById('breadcrumbCar').textContent = car.name;
+
+            // Update car image - use real images where available
+            const carImageContainer = document.getElementById('carImage');
+            if (car.id === 'bmw-x5-2024') {
+                carImageContainer.innerHTML = `
+                    <img src="imgs/BMW X5 2024.avif" alt="${car.name}">
+                    <div class="new-badge">NEW - 0 KM</div>
+                `;
+            } else if (car.id === 'bmw-series3-2024') {
+                carImageContainer.innerHTML = `
+                    <img src="imgs/BMW 3 Series 2024.webp" alt="${car.name}">
+                    <div class="new-badge">NEW - 0 KM</div>
+                `;
+            } else if (car.id === 'mercedes-cclass-2024') {
+                carImageContainer.innerHTML = `
+                    <img src="imgs/Mercedes C-Class 2024.webp" alt="${car.name}">
+                    <div class="new-badge">NEW - 0 KM</div>
+                `;
+            } else if (car.id === 'mercedes-eclass-2024') {
+                carImageContainer.innerHTML = `
+                    <img src="imgs/Mercedes E-Class 2024.avif" alt="${car.name}">
+                    <div class="new-badge">NEW - 0 KM</div>
+                `;
+            } else if (car.id === 'audi-a4-2024') {
+                carImageContainer.innerHTML = `
+                    <img src="imgs/Audi A4 2024.webp" alt="${car.name}">
+                    <div class="new-badge">NEW - 0 KM</div>
+                `;
+            } else if (car.id === 'audi-q5-2024') {
+                carImageContainer.innerHTML = `
+                    <img src="imgs/Audi Q5 2024.webp" alt="${car.name}">
+                    <div class="new-badge">NEW - 0 KM</div>
+                `;
+            } else if (car.id === 'volkswagen-passat-2024') {
+                carImageContainer.innerHTML = `
+                    <img src="imgs/Volkswagen Passat 2024.jpg" alt="${car.name}">
+                    <div class="new-badge">NEW - 0 KM</div>
+                `;
+            } else if (car.id === 'volkswagen-tiguan-2024') {
+                carImageContainer.innerHTML = `
+                    <img src="imgs/Volkswagen Tiguan 2024.png" alt="${car.name}">
+                    <div class="new-badge">NEW - 0 KM</div>
+                `;
+            } else {
+                // Use icon for other cars
+                document.getElementById('carIcon').textContent = brandIcons[car.brandKey] || '🚗';
+            }
+
+            // Update main info
+            document.getElementById('carTitle').textContent = car.name;
+            document.getElementById('carSubtitle').textContent = `${car.brandName} - Brand New ${car.year}`;
+            document.getElementById('carPrice').textContent = car.price.toLocaleString() + ' EGP';
+
+            // Update specs
+            document.getElementById('specYear').textContent = car.year;
+            document.getElementById('specTransmission').textContent = car.transmission;
+            document.getElementById('specFuel').textContent = car.fuel;
+            document.getElementById('specColor').textContent = car.color;
+            document.getElementById('specEngine').textContent = car.engine;
+
+            // Update description
+            document.getElementById('carDescription').innerHTML = `
+                <p>Brand new ${car.name} with ${car.engine} engine. This vehicle is in perfect condition with 0 kilometers,
+                never used, and comes with full manufacturer warranty of ${car.warranty}.</p>
+                <p style="margin-top: 1rem;">Features ${car.transmission} transmission and runs on ${car.fuel}.
+                Available in ${car.color} color. Ready for immediate delivery with all documentation included.</p>
+            `;
+
+            // Update features
+            const featuresList = document.getElementById('featuresList');
+            featuresList.innerHTML = car.features.map(feature => `
+                <div class="feature-item">${feature}</div>
+            `).join('');
+
+            // Store car name for WhatsApp
+            window.currentCarName = car.name;
+        }
+
+        function contactWhatsApp() {
+            const phone = '201550744700';
+            const carName = window.currentCarName || 'a car';
+            const message = encodeURIComponent(`Hello! I'm interested in the ${carName}. Can you provide more details and arrange a test drive?`);
+            window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+        }
+
+        function buyNow() {
+            window.location.href = `buy-now.html?id=${carId}`;
+        }
+    </script>
+</body>
+</html>

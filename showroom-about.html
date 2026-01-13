@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - AutoShowroom</title>
+    <link rel="stylesheet" href="css/index-styles.css">
+    <style>
+        .about-page {
+            padding: 4rem 0;
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: #000;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .page-header p {
+            color: #666;
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .about-content {
+            background: white;
+            border: 1px solid #e8e8e8;
+            border-radius: 4px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .about-content h2 {
+            font-size: 1.75rem;
+            color: #000;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .about-content p {
+            color: #666;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .value-card {
+            background: white;
+            border: 1px solid #e8e8e8;
+            border-radius: 4px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .value-card:hover {
+            border-color: #ff6600;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .value-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .value-card h3 {
+            font-size: 1.25rem;
+            color: #000;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .value-card p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .stats-section {
+            background: #f7f7f7;
+            border: 1px solid #e8e8e8;
+            border-radius: 4px;
+            padding: 3rem;
+            margin-top: 3rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: #ff6600;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .stat-item p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 968px) {
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="imgs/Prime Motors.png" alt="Prime Motors" style="height: 60px; width: auto;">
+            </div>
+            <ul class="nav-menu">
+                <li><a href="welcome.html">Home</a></li>
+                <li><a href="welcome.html">Cars</a></li>
+                <li><a href="showroom-about.html">About</a></li>
+                <li><a href="showroom-contact.html">Contact</a></li>
+                <li><a href="auth/login.html" class="btn-apply">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- About Page -->
+    <section class="about-page">
+        <div class="about-container">
+            <div class="page-header">
+                <h1>About AutoShowroom</h1>
+                <p>Your trusted partner in finding the perfect vehicle. We specialize in premium brand new cars with the best prices and service in Egypt.</p>
+            </div>
+
+            <div class="about-content">
+                <h2>Our Story</h2>
+                <p>AutoShowroom was founded with a simple mission: to make buying a new car easy, transparent, and enjoyable. We understand that purchasing a vehicle is a significant decision, which is why we're committed to providing exceptional service and quality vehicles.</p>
+
+                <p>We specialize in premium German brands including BMW, Mercedes-Benz, Audi, and Volkswagen. Every vehicle in our showroom is brand new, comes with full manufacturer warranty, and is backed by our commitment to customer satisfaction.</p>
+
+                <h2 style="margin-top: 2rem;">Why Choose Us</h2>
+                <p>We offer competitive pricing, flexible financing options, and a no-pressure sales environment. Our experienced team is here to help you find the perfect vehicle that fits your needs and budget.</p>
+            </div>
+
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">✓</div>
+                    <h3>Quality Guaranteed</h3>
+                    <p>All vehicles are brand new with full manufacturer warranty and comprehensive inspection</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon">💰</div>
+                    <h3>Best Prices</h3>
+                    <p>Competitive pricing with transparent costs and flexible financing options available</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon">🤝</div>
+                    <h3>Expert Service</h3>
+                    <p>Professional team dedicated to helping you find the perfect vehicle for your needs</p>
+                </div>
+            </div>
+
+            <div class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <h3>500+</h3>
+                        <p>Happy Customers</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>4</h3>
+                        <p>Premium Brands</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>5 Years</h3>
+                        <p>Warranty Included</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>24/7</h3>
+                        <p>Customer Support</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 AutoShowroom. All rights reserved.</p>
+            <p>📞 01550744700 | 📧 info@autoshowroom.com | 📍 Cairo, Egypt</p>
+        </div>
+    </footer>
+</body>
+</html>

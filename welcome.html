@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoShowroom - Premium Cars</title>
+    <link rel="stylesheet" href="css/index-styles.css">
+    <style>
+        .cars-section {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .cars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+
+        .car-card {
+            background: white;
+            border: 1px solid #e8e8e8;
+            border-radius: 4px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .car-card:hover {
+            border-color: #ff6600;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .car-image {
+            height: 180px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .car-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .car-badge {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+            background: #4CAF50;
+            color: white;
+            padding: 0.35rem 0.75rem;
+            border-radius: 3px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .car-details {
+            padding: 1.25rem;
+        }
+
+        .car-details h3 {
+            font-size: 1.1rem;
+            color: #000;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .car-price {
+            color: #ff6600;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin: 0.75rem 0;
+        }
+
+        .car-specs {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5rem;
+            margin: 0.75rem 0;
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .car-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .btn-details, .btn-contact {
+            flex: 1;
+            padding: 0.625rem;
+            border: 1px solid #e8e8e8;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+
+        .btn-details {
+            background: white;
+            color: #000;
+        }
+
+        .btn-details:hover {
+            background: #ff6600;
+            color: white;
+            border-color: #ff6600;
+        }
+
+        .btn-contact {
+            background: #25d366;
+            color: white;
+            border-color: #25d366;
+        }
+
+        .btn-contact:hover {
+            background: #1fb855;
+        }
+
+        .filter-section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: white;
+            border: 1px solid #e8e8e8;
+            border-radius: 4px;
+        }
+
+        .filter-section select {
+            padding: 0.5rem;
+            border: 1px solid #e8e8e8;
+            border-radius: 4px;
+            margin-right: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .btn-filter {
+            background: #ff6600;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-right: 0.5rem;
+        }
+
+        .btn-filter:hover {
+            background: #e65c00;
+        }
+
+        .btn-reset {
+            background: white;
+            color: #000;
+            border: 1px solid #e8e8e8;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .btn-reset:hover {
+            border-color: #000;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="imgs/Prime Motors.png" alt="Prime Motors" style="height: 60px; width: auto;">
+            </div>
+            <ul class="nav-menu">
+                <li><a href="welcome.html">Home</a></li>
+                <li><a href="#" onclick="event.preventDefault(); document.querySelector('.cars-section').scrollIntoView({behavior: 'smooth'})">Cars</a></li>
+                <li><a href="showroom-about.html">About</a></li>
+                <li><a href="showroom-contact.html">Contact</a></li>
+                <li><a href="auth/login.html" class="btn-apply">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Prime Motors</h1>
+           
+            <button class="btn-hero" onclick="document.querySelector('.brands-section').scrollIntoView({behavior: 'smooth'})">Browse Cars</button>
+           
+        </div>
+        <div style="flex-shrink: 0;">
+            <img src="imgs/hero.jpg" alt="AutoShowroom" style="max-width: 500px; width: 100%; height: auto; border-radius: 4px;">
+        </div>
+    </section>
+
+    <!-- Brands Section -->
+    <section class="brands-section">
+        <h2 class="section-title">Top Car Brands</h2>
+        <div class="brands-grid">
+            <!-- BMW -->
+            <div class="brand-card" onclick="filterByBrand('bmw')">
+                <img src="imgs/bmw.png" alt="BMW" style="width: 120px; height: 120px; object-fit: contain;">
+            </div>
+
+            <!-- Mercedes -->
+            <div class="brand-card" onclick="filterByBrand('mercedes')">
+                <img src="imgs/Mercedes-Logo.svg.png" alt="Mercedes-Benz" style="width: 120px; height: 120px; object-fit: contain;">
+            </div>
+
+            <!-- Audi -->
+            <div class="brand-card" onclick="filterByBrand('audi')">
+                <img src="imgs/audi.png" alt="Audi" style="width: 120px; height: 120px; object-fit: contain;">
+            </div>
+
+            <!-- Volkswagen -->
+            <div class="brand-card" onclick="filterByBrand('volkswagen')">
+                <img src="imgs/volkswagen.png" alt="Volkswagen" style="width: 120px; height: 120px; object-fit: contain;">
+            </div>
+        </div>
+    </section>
+
+    <!-- Cars Section -->
+    <section class="cars-section">
+        <h2 class="section-title">All Cars</h2>
+
+        <!-- Filter Bar -->
+        <div class="filter-section">
+            <select id="filterBrand">
+                <option value="">All Brands</option>
+                <option value="bmw">BMW</option>
+                <option value="mercedes">Mercedes-Benz</option>
+                <option value="audi">Audi</option>
+                <option value="volkswagen">Volkswagen</option>
+            </select>
+            <select id="filterPrice">
+                <option value="">All Prices</option>
+                <option value="0-500000">Under 500,000 EGP</option>
+                <option value="500000-1000000">500,000 - 1,000,000 EGP</option>
+                <option value="1000000-9999999">Over 1,000,000 EGP</option>
+            </select>
+            <button class="btn-filter" onclick="applyFilters()">Apply Filters</button>
+            <button class="btn-reset" onclick="resetFilters()">Reset</button>
+        </div>
+
+        <!-- Cars Grid -->
+        <div id="carsContainer" class="cars-grid">
+            <!-- Cars will be loaded here by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 AutoShowroom. All rights reserved.</p>
+            <p>📞 01550744700 | 📧 info@autoshowroom.com | 📍 Cairo, Egypt</p>
+        </div>
+    </footer>
+
+    <script src="js/database.js"></script>
+    <script src="js/showroom-script.js"></script>
+    <script>
+        let allCars = [];
+        let filteredCars = [];
+
+        // Check if user is logged in
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentUser = localStorage.getItem('currentUser');
+            if (currentUser) {
+                const user = JSON.parse(currentUser);
+                const userWelcomeEl = document.getElementById('userWelcome');
+                const userNameEl = document.getElementById('userName');
+                if (userWelcomeEl) userWelcomeEl.style.display = 'block';
+                if (userNameEl) userNameEl.textContent = user.fullname;
+            }
+
+            loadCars();
+            checkURLParams();
+        });
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            alert('✓ Logged out successfully!');
+            window.location.reload();
+        }
+
+        function loadCars() {
+            allCars = showroomDatabase.getAllNewCars();
+            filteredCars = [...allCars];
+            displayCars();
+        }
+
+        function checkURLParams() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const brand = urlParams.get('brand');
+
+            if (brand) {
+                document.getElementById('filterBrand').value = brand;
+                applyFilters();
+            }
+        }
+
+        function applyFilters() {
+            const brandFilter = document.getElementById('filterBrand').value;
+            const priceFilter = document.getElementById('filterPrice').value;
+
+            filteredCars = allCars.filter(car => {
+                let match = true;
+
+                // Brand filter
+                if (brandFilter && car.brandKey !== brandFilter) {
+                    match = false;
+                }
+
+                // Price filter
+                if (priceFilter && match) {
+                    const [min, max] = priceFilter.split('-').map(Number);
+                    if (car.price < min || car.price > max) {
+                        match = false;
+                    }
+                }
+
+                return match;
+            });
+
+            displayCars();
+        }
+
+        function resetFilters() {
+            document.getElementById('filterBrand').value = '';
+            document.getElementById('filterPrice').value = '';
+            filteredCars = [...allCars];
+            displayCars();
+        }
+
+        function filterByBrand(brand) {
+            document.getElementById('filterBrand').value = brand;
+            applyFilters();
+            document.querySelector('.cars-section').scrollIntoView({behavior: 'smooth'});
+        }
+
+        function displayCars() {
+            const container = document.getElementById('carsContainer');
+
+            if (filteredCars.length === 0) {
+                container.innerHTML = `
+                    <div class="no-results" style="grid-column: 1 / -1;">
+                        <h3 style="font-size: 3rem; margin-bottom: 1rem;">🚗</h3>
+                        <h3>No cars found</h3>
+                        <p>Try adjusting your filters</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const gradients = [
+                'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+                'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
+                'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)',
+                'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
+                'linear-gradient(135deg, #30cfd0 0%, #330867 100%)'
+            ];
+
+            // Brand icons mapping
+            const brandIcons = {
+                'bmw': '🏎️',
+                'toyota': '🚙',
+                'mercedes': '⭐',
+                'honda': '🚗',
+                'hyundai': '🔷',
+                'nissan': '🔴',
+                'kia': '🎯',
+                'mazda': '💫',
+                'chevrolet': '⚡',
+                'ford': '🦅',
+                'volkswagen': '🔵',
+                'audi': '💎'
+            };
+
+            container.innerHTML = filteredCars.map((car, index) => {
+                // Check if car has a real image
+                let carImageContent = '';
+                if (car.id === 'bmw-x5-2024') {
+                    carImageContent = `
+                        <img src="imgs/BMW X5 2024.avif" alt="${car.name}">
+                        <span class="car-badge">NEW</span>
+                    `;
+                } else if (car.id === 'bmw-series3-2024') {
+                    carImageContent = `
+                        <img src="imgs/BMW 3 Series 2024.webp" alt="${car.name}">
+                        <span class="car-badge">NEW</span>
+                    `;
+                } else if (car.id === 'mercedes-cclass-2024') {
+                    carImageContent = `
+                        <img src="imgs/Mercedes C-Class 2024.webp" alt="${car.name}">
+                        <span class="car-badge">NEW</span>
+                    `;
+                } else if (car.id === 'mercedes-eclass-2024') {
+                    carImageContent = `
+                        <img src="imgs/Mercedes E-Class 2024.avif" alt="${car.name}">
+                        <span class="car-badge">NEW</span>
+                    `;
+                } else if (car.id === 'audi-a4-2024') {
+                    carImageContent = `
+                        <img src="imgs/Audi A4 2024.webp" alt="${car.name}">
+                        <span class="car-badge">NEW</span>
+                    `;
+                } else if (car.id === 'audi-q5-2024') {
+                    carImageContent = `
+                        <img src="imgs/Audi Q5 2024.webp" alt="${car.name}">
+                        <span class="car-badge">NEW</span>
+                    `;
+                } else if (car.id === 'volkswagen-passat-2024') {
+                    carImageContent = `
+                        <img src="imgs/Volkswagen Passat 2024.jpg" alt="${car.name}">
+                        <span class="car-badge">NEW</span>
+                    `;
+                } else if (car.id === 'volkswagen-tiguan-2024') {
+                    carImageContent = `
+                        <img src="imgs/Volkswagen Tiguan 2024.png" alt="${car.name}">
+                        <span class="car-badge">NEW</span>
+                    `;
+                } else {
+                    carImageContent = `
+                        ${brandIcons[car.brandKey] || '🚗'}
+                        <span class="car-badge">NEW</span>
+                    `;
+                }
+
+                return `
+                    <div class="car-card">
+                        <div class="car-image" style="background: ${gradients[index % gradients.length]};">
+                            ${carImageContent}
+                        </div>
+                        <div class="car-details">
+                            <h3>${car.name}</h3>
+                            <div class="car-price">${car.price.toLocaleString()} EGP</div>
+                            <div class="car-specs">
+                                <div>⚙️ ${car.transmission}</div>
+                                <div>⛽ ${car.fuel}</div>
+                                <div>📅 ${car.year}</div>
+                                <div>📏 ${car.mileage} km</div>
+                            </div>
+                            <div style="color: #4CAF50; font-weight: 600; margin: 0.5rem 0;">
+                                ✓ ${car.warranty}
+                            </div>
+                            <div class="car-actions">
+                                <button class="btn-details" onclick="window.location.href='car-details-new.html?id=${car.id}'">View Details</button>
+                                <button class="btn-contact" onclick="contactWhatsApp('${car.name}')">WhatsApp</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function viewDetails(carId) {
+            const car = showroomDatabase.getCarById(carId);
+            if (car) {
+                const features = car.features.join('\\n• ');
+                alert(`
+🚗 ${car.name}
+
+💰 Price: ${car.price.toLocaleString()} EGP
+📅 Year: ${car.year}
+⚙️ Transmission: ${car.transmission}
+⛽ Fuel: ${car.fuel}
+🎨 Color: ${car.color}
+🔧 Engine: ${car.engine}
+📏 Mileage: ${car.mileage} km (Brand New)
+
+✨ Features:
+• ${features}
+
+🛡️ Warranty: ${car.warranty}
+
+📞 Call us at 01550744700 to schedule a test drive!
+                `.trim());
+            }
+        }
+
+        function contactWhatsApp(carName) {
+            const phone = '201550744700'; // Egyptian format
+            const message = encodeURIComponent(`Hello! I'm interested in the ${carName}. Can you provide more details?`);
+            window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+        }
+    </script>
+</body>
+</html>
